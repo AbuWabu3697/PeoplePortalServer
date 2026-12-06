@@ -69,6 +69,9 @@ class PipelineSettings(BaseSettings):
         description="Postgres URL for the Horizon ownership feature store.",
     )
 
+    peopleportal_url: str | None = Field(default=None, validation_alias="HORIZON_PEOPLEPORTAL_URL")
+    peopleportal_token: str | None = Field(default=None, repr=False, validation_alias="HORIZON_PEOPLEPORTAL_TOKEN")
+
     def require_gitea_url(self) -> str:
         return _required(self.gitea_url, "HORIZON_GITEA_URL")
 

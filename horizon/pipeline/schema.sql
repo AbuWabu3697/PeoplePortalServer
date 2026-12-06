@@ -53,3 +53,32 @@ CREATE INDEX IF NOT EXISTS member_repository_ownership_repository_idx
 
 CREATE INDEX IF NOT EXISTS member_ownership_identity_idx
     ON horizon_gt_features.member_ownership (run_id, organization, author_email);
+
+CREATE TABLE IF NOT EXISTS horizon_gt_features.survey_rounds (
+    round_id TEXT PRIMARY KEY,
+    season_type TEXT NOT NULL,
+    season_year INT NOT NULL,
+    month TEXT NOT NULL,
+    opens_at TIMESTAMPTZ NOT NULL,
+    closes_at TIMESTAMPTZ NOT NULL,
+    status TEXT NOT NULL,
+    retrieved_at TIMESTAMPTZ NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS horizon_gt_features.survey_answers (
+    response_id TEXT NOT NULL,
+    question_key TEXT NOT NULL,
+    round_id TEXT NOT NULL REFERENCES horizon_gt_features.survey_rounds (round_id),
+    project_pk TEXT NOT NULL,
+    respondent_pk TEXT NOT NULL,
+    respondent_role TEXT NOT NULL,
+    ratee_pk TEXT NOT NULL,
+    ratee_role TEXT NOT NULL,
+    value SMALLINT CHECK (value IN (1, 2, 3)),
+    submitted_at TIMESTAMPTZ NOT NULL,
+    retrieved_at TIMESTAMPTZ NOT NULL,
+    PRIMARY KEY (response_id, question_key)
+);
+
+CREATE INDEX IF NOT EXISTS survey_answer_round_idx
+    ON horizon_gt_features.survey_answers (round_id);

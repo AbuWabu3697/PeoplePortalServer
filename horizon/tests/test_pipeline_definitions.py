@@ -11,6 +11,8 @@ from pipeline.resources import (
 
 
 ASSET_KEYS = {
+    AssetKey("survey_responses"),
+    AssetKey("persist_survey_responses"),
     AssetKey("gitea_repository"),
     AssetKey("blame_capture"),
     AssetKey("blame_records"),
@@ -62,6 +64,8 @@ def test_each_layer_is_its_own_group():
         for key, definition in assets_by_key.items()
     }
     assert groups == {
+        "survey_responses": "surveys",
+        "persist_survey_responses": "surveys",
         "gitea_repository": "l1_source",
         "blame_capture": "l2_capture",
         "blame_records": "l3_parse",
@@ -81,8 +85,8 @@ def test_every_check_is_registered_against_its_asset():
     }
 
 
-def test_definitions_expose_the_three_shared_resources():
-    assert set(defs.resources) == {"gitea", "workspace", "postgres"}
+def test_definitions_expose_the_shared_resources():
+    assert set(defs.resources) == {"gitea", "workspace", "postgres", "people_portal"}
 
 
 def test_resources_are_built_from_settings():

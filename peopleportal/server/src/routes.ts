@@ -16,6 +16,8 @@ import { PlatformController } from './controllers/PlatformController';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { MeetingsController } from './controllers/MeetingsController';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+import { HorizonSurveyController } from './controllers/HorizonSurveyController';
+// WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { HooksController } from './controllers/HooksController';
 // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
 import { EventController } from './controllers/EventController';
@@ -749,6 +751,43 @@ const models: TsoaRoute.Models = {
         "dataType": "refObject",
         "properties": {
             "present": {"dataType":"boolean","required":true},
+        },
+        "additionalProperties": false,
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "Pick_ISurveyRound.roundId-or-month-or-opensAt-or-closesAt-or-status_": {
+        "dataType": "refAlias",
+        "type": {"dataType":"nestedObjectLiteral","nestedProperties":{"roundId":{"dataType":"string","required":true},"month":{"dataType":"string","required":true},"opensAt":{"dataType":"datetime","required":true},"closesAt":{"dataType":"datetime","required":true},"status":{"dataType":"union","subSchemas":[{"dataType":"enum","enums":["scheduled"]},{"dataType":"enum","enums":["open"]},{"dataType":"enum","enums":["closed"]}],"required":true}},"validators":{}},
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "ExportRound": {
+        "dataType": "refAlias",
+        "type": {"ref":"Pick_ISurveyRound.roundId-or-month-or-opensAt-or-closesAt-or-status_","validators":{}},
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "ExportAnswer": {
+        "dataType": "refObject",
+        "properties": {
+            "questionKey": {"dataType":"string","required":true},
+            "value": {"dataType":"union","subSchemas":[{"dataType":"enum","enums":[1]},{"dataType":"enum","enums":[2]},{"dataType":"enum","enums":[3]},{"dataType":"enum","enums":[null]}],"required":true},
+            "responseId": {"dataType":"string","required":true},
+            "roundId": {"dataType":"string","required":true},
+            "projectPk": {"dataType":"string","required":true},
+            "respondentPk": {"dataType":"string","required":true},
+            "respondentRole": {"ref":"SurveyRole","required":true},
+            "rateePk": {"dataType":"string","required":true},
+            "rateeRole": {"ref":"SurveyRole","required":true},
+            "submittedAt": {"dataType":"datetime","required":true},
+        },
+        "additionalProperties": false,
+    },
+    // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+    "SurveyExport": {
+        "dataType": "refObject",
+        "properties": {
+            "surveyVersion": {"dataType":"string","required":true},
+            "rounds": {"dataType":"array","array":{"dataType":"refAlias","ref":"ExportRound"},"required":true},
+            "responses": {"dataType":"array","array":{"dataType":"refObject","ref":"ExportAnswer"},"required":true},
         },
         "additionalProperties": false,
     },
@@ -3299,6 +3338,38 @@ export function RegisterRoutes(app: Router) {
                 next,
                 validatedArgs,
                 successStatus: 204,
+              });
+            } catch (err) {
+                return next(err);
+            }
+        });
+        // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+        const argsHorizonSurveyController_getSurveyResponses: Record<string, TsoaRoute.ParameterSchema> = {
+                seasonType: {"in":"query","name":"seasonType","required":true,"dataType":"union","subSchemas":[{"dataType":"enum","enums":["FALL"]},{"dataType":"enum","enums":["SPRING"]}]},
+                seasonYear: {"in":"query","name":"seasonYear","required":true,"dataType":"double"},
+        };
+        app.get('/api/horizon/survey-responses',
+            authenticateMiddleware([{"horizon":[]}]),
+            ...(fetchMiddlewares<RequestHandler>(HorizonSurveyController)),
+            ...(fetchMiddlewares<RequestHandler>(HorizonSurveyController.prototype.getSurveyResponses)),
+
+            async function HorizonSurveyController_getSurveyResponses(request: ExRequest, response: ExResponse, next: any) {
+
+            // WARNING: This file was auto-generated with tsoa. Please do not modify it. Re-run tsoa to re-generate this file: https://github.com/lukeautry/tsoa
+
+            let validatedArgs: any[] = [];
+            try {
+                validatedArgs = templateService.getValidatedArgs({ args: argsHorizonSurveyController_getSurveyResponses, request, response });
+
+                const controller = new HorizonSurveyController();
+
+              await templateService.apiHandler({
+                methodName: 'getSurveyResponses',
+                controller,
+                response,
+                next,
+                validatedArgs,
+                successStatus: 200,
               });
             } catch (err) {
                 return next(err);
