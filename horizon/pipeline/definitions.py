@@ -22,10 +22,13 @@ from .checks import (
     records_carry_every_field,
     records_parse_completely,
 )
+from .assets.surveys import persist_survey_responses, survey_responses
 from .resources import build_resources
 
 defs = Definitions(
     assets=[
+        survey_responses,
+        persist_survey_responses,
         gitea_repository,
         blame_capture,
         blame_records,

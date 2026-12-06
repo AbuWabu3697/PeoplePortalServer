@@ -8,6 +8,7 @@
     "outputDirectory": "dist",
     "specVersion": 3,
     "securityDefinitions": {
+      "horizon": { "type": "http", "scheme": "bearer" },
       "OIDC-Bindle-Shim": {
         "type": "oauth2",
         "flow": "implicit",

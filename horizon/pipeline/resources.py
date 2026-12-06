@@ -24,6 +24,7 @@ import httpx
 from dagster import ConfigurableResource
 
 from .config import PipelineConfigError, PipelineSettings, get_pipeline_settings
+from .people_portal import PeoplePortalClient
 from .storage import PostgresResource
 
 # The blame invocation, in one place because two things depend on it agreeing:
@@ -342,5 +343,9 @@ def build_resources(
             api_token=resolved.gitea_api_token,
         ),
         "workspace": GitWorkspace(),
+        "people_portal": PeoplePortalClient(
+            base_url=resolved.peopleportal_url,
+            service_token=resolved.peopleportal_token,
+        ),
         "postgres": PostgresResource(database_url=resolved.database_url),
     }

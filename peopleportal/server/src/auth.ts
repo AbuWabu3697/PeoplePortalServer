@@ -19,6 +19,7 @@
 import * as express from "express";
 import { AuthorizedUser, OpenIdClient } from "./clients/OpenIdClient";
 import jwt from "jsonwebtoken";
+import { timingSafeEqual } from "node:crypto";
 import { BindleController } from "./controllers/BindleController";
 import { AuthentikClient } from "./clients/AuthentikClient";
 import { ENABLED_SERVICE_TEAM_NAMES } from "./utils/services";
@@ -62,6 +63,8 @@ export async function expressAuthentication(
             return await eventsAuthVerify(request, scopes);
         else if (securityName == "executive")
             return await executiveAuthVerify(request, scopes);
+        else if (securityName == "horizon")
+            return horizonAuthVerify(request);
         else if (securityName == "ats_otp") {
             if (
                 !request.session.tempsession?.jwt ||
@@ -88,6 +91,17 @@ export async function expressAuthentication(
     } catch (e) {
         return Promise.reject(e);
     }
+}
+
+function horizonAuthVerify(request: express.Request): boolean {
+    const token = process.env.HORIZON_PEOPLEPORTAL_TOKEN;
+    const authorization = request.get("Authorization");
+    if (token && authorization) {
+        const expected = Buffer.from(`Bearer ${token}`);
+        const supplied = Buffer.from(authorization);
+        if (expected.length === supplied.length && timingSafeEqual(expected, supplied)) return true;
+    }
+    throw new ResourceAccessError(401, "Invalid Horizon service credentials");
 }
 
 /**
